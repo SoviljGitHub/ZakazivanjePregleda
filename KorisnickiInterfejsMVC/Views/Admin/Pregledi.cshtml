@@ -1,0 +1,72 @@
+﻿@model List<KorisnickiInterfejsMVC.Models.PregledVM>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="okvir">
+
+    <div class="levo-panel">
+
+        @using (Html.BeginForm("Pregledi", "Admin", FormMethod.Post))
+        {
+            <div class="sekcija-kutija">
+
+                <div class="naslov-sekcije">📅 Filtriranje</div>
+
+                <input type="date" name="datum" class="polje-unos" value="@ViewBag.Datum" />
+
+                @Html.DropDownList(
+                    "pacijentID",
+                    new SelectList(ViewBag.Pacijenti, "Value", "Text"),
+                    "Svi pacijenti",
+                    new { @class = "polje-unos" }
+                )
+
+                @Html.DropDownList(
+                    "lekarID",
+                    new SelectList(ViewBag.Lekari, "Value", "Text"),
+                    "Svi lekari",
+                    new { @class = "polje-unos" }
+                )
+
+                <button class="dugme dugme-filter">Filtriraj</button>
+            </div>
+        }
+
+        <div class="sekcija-kutija">
+            <button onclick="window.print()" class="dugme dugme-print">
+                Štampa
+            </button>
+        </div>
+
+    </div>
+
+    <div class="desno-panel">
+
+        <div class="print-naslov">Svi pregledi (Administrator)</div>
+
+        @foreach (var p in Model)
+        {
+            <div class="kartica">
+
+                <div class="zaglavlje-kartice">
+                    👤 <b>@p.Pacijent</b> |
+                    👨‍⚕️ <b>@p.Lekar</b>
+                </div>
+
+                <div class="telo-kartice">
+                    <div>📅 @p.Datum.ToString("yyyy-MM-dd")</div>
+                    <div>⏰ @p.Vreme.ToString(@"hh\:mm")</div>
+                    <div>💉 @p.Usluge</div>
+                    <div>📌 @p.Tip</div>
+                    <div>💰 @p.Cena RSD</div>
+                    <div>📝 @p.Napomena</div>
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

@@ -1,0 +1,31 @@
+﻿@{
+    ViewBag.Title = "Admin Panel";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="admin-kontejner">
+
+    <div class="admin-naslov">
+        Administratorski panel
+    </div>
+
+    <div class="admin-mreza">
+
+        <a href="@Url.Action("DodajLekara", "Admin")" class="admin-kartica">
+            <img src="@Url.Content("~/Slike/doktor.png")" />
+            <span>Dodavanje lekara</span>
+        </a>
+
+        <a href="@Url.Action("DodajUslugu", "Admin")" class="admin-kartica">
+            <img src="@Url.Content("~/Slike/usluga.png")" />
+            <span>Dodavanje usluga</span>
+        </a>
+
+        <a href="@Url.Action("Pregledi", "Admin")" class="admin-kartica">
+            <img src="@Url.Content("~/Slike/pregledpodataka.png")" />
+            <span>Pregled podataka</span>
+        </a>
+
+    </div>
+
+</div>

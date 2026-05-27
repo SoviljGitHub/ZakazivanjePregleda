@@ -1,0 +1,43 @@
+﻿@model KorisnickiInterfejsMVC.Models.LoginVM
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="hero-sekcija" style="justify-content:center;">
+
+    <div class="hero-left" style="max-width:400px;">
+
+        <div class="naslov-hero">Prijava administratora</div>
+
+        <div class="tekst-hero">
+            Unesite korisničko ime i lozinku.
+        </div>
+
+        @using (Html.BeginForm("LoginAdmin", "Account", FormMethod.Post))
+        {
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            @Html.TextBoxFor(x => x.KorisnickoIme, new { @class = "polje-unos", placeholder = "Korisničko ime" })
+            @Html.ValidationMessageFor(x => x.KorisnickoIme)
+
+            <br /><br />
+
+            @Html.PasswordFor(x => x.Lozinka, new { @class = "polje-unos", placeholder = "Lozinka" })
+            @Html.ValidationMessageFor(x => x.Lozinka)
+
+            <br /><br />
+
+            <button class="dugme-pacijent">Prijava</button>
+        }
+
+        @if (ViewBag.Poruka != null)
+        {
+            <div style="color:red;">
+                @ViewBag.Poruka
+            </div>
+        }
+
+    </div>
+
+</div>

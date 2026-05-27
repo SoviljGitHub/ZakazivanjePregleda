@@ -1,0 +1,48 @@
+﻿<!DOCTYPE html>
+<html>
+<head>
+    <title>@ViewBag.Title - Medic Plus</title>
+    <link href="@Url.Content("~/CSS/stil.css")" rel="stylesheet" />
+</head>
+<body>
+
+    <div class="zaglavlje">
+
+        <div class="logo">
+            <img src="@Url.Content("~/Slike/logo.png")" />
+            <span>Medic<span style="color:#90caf9;">Plus</span></span>
+        </div>
+
+        <div class="navigacija">
+
+            <a href="@Url.Action("Index", "Home")" class="dugme-navigacije">
+                <img src="@Url.Content("~/Slike/pocetna.png")" />
+                Početna
+            </a>
+
+            <a href="@Url.Action("LoginLekar", "Account")" class="dugme-navigacije">
+                <img src="@Url.Content("~/Slike/doktor.png")" />
+                Lekar
+            </a>
+
+            <a href="@Url.Action("LoginAdmin", "Account")" class="dugme-navigacije">
+                <img src="@Url.Content("~/Slike/administrator.png")" />
+                Administrator
+            </a>
+
+        </div>
+
+    </div>
+
+    <div>
+        @RenderBody()
+    </div>
+
+    <div class="futer">
+        AMBULANTA "MEDIC PLUS" |
+        Adresa: Zdravstvena 12, Zrenjanin |
+        Tel: 023/123-456 | Email: medicplus@gmail.com
+    </div>
+
+</body>
+</html>

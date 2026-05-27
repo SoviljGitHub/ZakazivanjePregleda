@@ -1,0 +1,79 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Medic Plus</title>
+    <link href="~/CSS/stil.css" rel="stylesheet" />
+</head>
+
+<body>
+
+    <div class="zaglavlje">
+
+        <div class="logo">
+            <img src="~/Slike/logo.png" />
+            <span>Medic<span style="color:#90caf9;">Plus</span></span>
+        </div>
+
+        <div class="navigacija">
+
+            <a href="@Url.Action("Index","Home")" class="dugme-navigacije">
+                <img src="~/Slike/pocetna.png" /> Početna
+            </a>
+
+            <a href="@Url.Action("LoginLekar","Account")" class="dugme-navigacije">
+                <img src="~/Slike/doktor.png" /> Lekar
+            </a>
+
+            <a href="@Url.Action("LoginAdmin","Account")" class="dugme-navigacije">
+                <img src="~/Slike/administrator.png" /> Administrator
+            </a>
+
+        </div>
+    </div>
+
+    <div class="hero-sekcija">
+
+        <div class="hero-left">
+
+            <div class="naslov-hero">
+                Dobrodošli u <span>Medic Plus</span>
+            </div>
+
+            <div class="tekst-hero">
+                Savremena ambulanta koja omogućava brzo i jednostavno zakazivanje pregleda,
+                preciznu evidenciju pacijenata i efikasno upravljanje medicinskim uslugama.
+            </div>
+
+            <div class="tekst-hero">
+                Naš cilj je da unapredimo zdravstvenu zaštitu kroz digitalizaciju,
+                olakšamo rad medicinskog osoblja i omogućimo pacijentima lak pristup uslugama.
+            </div>
+
+            <div class="slogan-hero">
+                „Vaše zdravlje – naša briga.“
+            </div>
+
+            <a href="@Url.Action("LoginPacijent","Account")" class="dugme-pacijent">
+                👨‍👩‍👧 Pacijent
+            </a>
+
+        </div>
+
+        <div class="desno-hero">
+            <img src="~/Slike/ambulanta.jpg" />
+        </div>
+
+    </div>
+
+    <div class="futer">
+        AMBULANTA "MEDIC PLUS" |
+        Adresa: Zdravstvena 12, Zrenjanin |
+        Tel: 023/123-456 | Email: medicplus@gmail.com
+    </div>
+
+</body>
+</html>

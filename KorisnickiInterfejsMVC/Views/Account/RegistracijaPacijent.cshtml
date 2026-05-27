@@ -1,0 +1,98 @@
+﻿@model KorisnickiInterfejsMVC.Models.RegistracijaPacijentVM
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="hero-sekcija" style="justify-content:center;">
+
+    <div class="hero-left" style="max-width:450px;">
+
+        <div class="naslov-hero">Registracija pacijenta</div>
+
+        <div class="tekst-hero">
+            Unesite svoje podatke za kreiranje naloga.
+        </div>
+
+        @using (Html.BeginForm("RegistracijaPacijent", "Account", FormMethod.Post))
+        {
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            @Html.TextBoxFor(x => x.Ime, new { @class = "polje-unos", placeholder = "Ime" })
+            @Html.ValidationMessageFor(x => x.Ime)
+
+            <br /><br />
+
+            @Html.TextBoxFor(x => x.Prezime, new { @class = "polje-unos", placeholder = "Prezime" })
+            @Html.ValidationMessageFor(x => x.Prezime)
+
+            <br /><br />
+
+            @Html.TextBoxFor(x => x.DatumRodjenja, new { type = "date", @class = "polje-unos" })
+            @Html.ValidationMessageFor(x => x.DatumRodjenja)
+
+            <br /><br />
+
+            @Html.TextBoxFor(x => x.Telefon, new { @class = "polje-unos", placeholder = "Telefon" })
+            @Html.ValidationMessageFor(x => x.Telefon)
+
+            <br /><br />
+
+            @Html.TextBoxFor(x => x.Email, new { @class = "polje-unos", placeholder = "Email" })
+            @Html.ValidationMessageFor(x => x.Email)
+
+            <br /><br />
+
+            @Html.TextBoxFor(x => x.BrojKartice, new { @class = "polje-unos", placeholder = "Broj kartice" })
+            @Html.ValidationMessageFor(x => x.BrojKartice)
+
+            <br /><br />
+
+            @Html.PasswordFor(x => x.Lozinka, new { @class = "polje-unos", placeholder = "Lozinka" })
+            @Html.ValidationMessageFor(x => x.Lozinka)
+
+            <br /><br />
+
+            <button class="dugme-pacijent">Registruj se</button>
+        }
+
+        @if (TempData["Poruka"] != null)
+        {
+            <div class="poruka-uspeh">
+                @TempData["Poruka"]
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<script>
+    document.querySelector("form").addEventListener("submit", function (e) {
+
+        let telefon = document.querySelector("input[name='Telefon']").value;
+        let kartica = document.querySelector("input[name='BrojKartice']").value;
+        let lozinka = document.querySelector("input[name='Lozinka']").value;
+
+        let telefonRegex = /^[0-9]{9,10}$/;
+        let karticaRegex = /^[0-9]{11}$/;
+
+        if (!telefonRegex.test(telefon)) {
+            alert("Telefon mora imati 9 ili 10 cifara!");
+            e.preventDefault();
+            return;
+        }
+
+        if (!karticaRegex.test(kartica)) {
+            alert("Broj kartice mora imati tačno 11 cifara!");
+            e.preventDefault();
+            return;
+        }
+
+        if (lozinka.length < 5) {
+            alert("Lozinka mora imati minimum 5 karaktera!");
+            e.preventDefault();
+            return;
+        }
+    });
+</script>

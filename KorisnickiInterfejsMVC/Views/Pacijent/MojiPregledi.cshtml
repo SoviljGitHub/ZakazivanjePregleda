@@ -1,0 +1,55 @@
+﻿@model List<KorisnickiInterfejsMVC.Models.LicniPregledVM>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="okvir">
+
+    <div class="lista">
+
+        <h2 style="text-align:center; color:#1565c0;">
+            Moji pregledi
+        </h2>
+
+        @if (Model.Count == 0)
+        {
+            <div class="stavka-pregleda" style="text-align:center;">
+                Nemate zakazanih pregleda.
+            </div>
+        }
+
+        @foreach (var p in Model)
+        {
+            <div class="kartica-pregleda">
+
+                <div class="naslov-pregleda">
+                    👨‍⚕️ @p.Lekar
+                </div>
+
+                <div class="stavka-pregleda">
+                    🩺 @p.Specijalizacija
+                </div>
+
+                <div class="stavka-pregleda">
+                    📅 @p.Datum.ToString("dd.MM.yyyy")
+                </div>
+
+                <div class="stavka-pregleda">
+                    ⏰ @p.Vreme.ToString(@"hh\:mm")
+                </div>
+
+                <div class="stavka-pregleda">
+                    💉 @p.Usluga
+                </div>
+
+                <div class="stavka-pregleda">
+                    💰 @p.Cena RSD
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>

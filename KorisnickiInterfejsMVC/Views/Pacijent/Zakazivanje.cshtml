@@ -1,0 +1,113 @@
+﻿@model KorisnickiInterfejsMVC.Models.ZakazivanjeVM
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="lekar-okvir">
+
+    <div class="lekar-forma">
+
+        <div class="tekst-hero">
+            Dobrodošli, @ViewBag.Ime @ViewBag.Prezime
+        </div>
+
+        <br />
+
+        <a href="@Url.Action("MojiPregledi","Pacijent")"
+           class="dugme-pacijent">
+            Moji pregledi
+        </a>
+
+        <br /><br />
+
+        <div class="naslov-hero">Zakazivanje pregleda</div>
+
+        @using (Html.BeginForm())
+        {
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            @Html.DropDownListFor(x => x.LekarID, Model.Lekari, "-- Izaberite lekara --", new { @class = "polje-unos" })
+            @Html.ValidationMessageFor(x => x.LekarID, "", new { @class = "text-danger" })
+
+            <div class="lista-checkbox">
+
+                <label><b>Izaberite usluge:</b></label>
+
+                @foreach (var u in Model.Usluge)
+                {
+                    <div>
+                        <input type="checkbox"
+                               name="UslugaIDs"
+                               value="@u.Value"
+                               id="usluga_@u.Value" />
+
+                        <label for="usluga_@u.Value">
+                            @u.Text
+                        </label>
+                    </div>
+                }
+
+            </div>
+
+            @Html.ValidationMessageFor(x => x.UslugaIDs, "", new { @class = "text-danger" })
+
+            <br />
+
+            @Html.TextBoxFor(x => x.Datum, new { type = "date", @class = "polje-unos" })
+            @Html.ValidationMessageFor(x => x.Datum, "", new { @class = "text-danger" })
+
+            @Html.TextBoxFor(x => x.Vreme, new { type = "time", @class = "polje-unos" })
+            @Html.ValidationMessageFor(x => x.Vreme, "", new { @class = "text-danger" })
+
+            @Html.TextBoxFor(x => x.Tip, new { @class = "polje-unos", placeholder = "Tip pregleda" })
+            @Html.ValidationMessageFor(x => x.Tip, "", new { @class = "text-danger" })
+
+            @Html.TextBoxFor(x => x.Napomena, new { @class = "polje-unos", placeholder = "Napomena" })
+            @Html.ValidationMessageFor(x => x.Napomena, "", new { @class = "text-danger" })
+
+            <button class="dugme-pacijent">Zakaži pregled</button>
+        }
+
+        @if (TempData["Poruka"] != null)
+        {
+            <div class="poruka-uspeh">
+                @TempData["Poruka"]
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<script>
+    document.querySelector("form").addEventListener("submit", function (e) {
+
+        let datum = document.querySelector("input[name='Datum']").value;
+        let vreme = document.querySelector("input[name='Vreme']").value;
+        let tip = document.querySelector("input[name='Tip']").value;
+
+        let usluge = document.querySelectorAll("input[name='UslugaIDs']:checked");
+
+        if (!datum || !vreme || !tip) {
+            alert("Sva obavezna polja moraju biti popunjena!");
+            e.preventDefault();
+            return;
+        }
+
+        if (usluge.length === 0) {
+            alert("Morate izabrati bar jednu uslugu!");
+            e.preventDefault();
+            return;
+        }
+
+        let danas = new Date();
+        let izabrani = new Date(datum);
+
+        if (izabrani < danas.setHours(0, 0, 0, 0)) {
+            alert("Ne možete zakazati pregled u prošlosti!");
+            e.preventDefault();
+            return;
+        }
+    });
+</script>

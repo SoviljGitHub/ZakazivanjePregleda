@@ -1,0 +1,127 @@
+﻿@model List<KorisnickiInterfejsMVC.Models.PregledLekarVM>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="okvir">
+
+    <div class="levo-panel">
+
+        <div class="dobrodoslica-kutija">
+            👨‍⚕️ Dobrodošli DR. @ViewBag.Ime @ViewBag.Prezime
+        </div>
+
+        <div class="sekcija-kutija">
+            <div class="naslov-sekcije">📅 Filtriranje</div>
+
+            @using (Html.BeginForm("Pregledi", "Lekar", FormMethod.Post))
+            {
+                <input type="date" name="datum" class="polje-unos" />
+                <button class="dugme dugme-filter">Filtriraj</button>
+            }
+        </div>
+
+        <div class="sekcija-kutija">
+            <div class="naslov-sekcije">🖨️ Štampa svih pregleda</div>
+
+            <button onclick="window.print()" class="dugme dugme-print">
+                Štampaj listu
+            </button>
+        </div>
+
+        <div class="sekcija-kutija">
+
+            <div class="naslov-sekcije">✏️ Izmena pregleda</div>
+
+            @using (Html.BeginForm("Izmeni", "Lekar", FormMethod.Post))
+            {
+                <input type="hidden" name="id" id="editID" />
+
+                <input type="date" name="datum" class="polje-unos" id="editDatum" />
+
+                <input type="time" name="vreme" class="polje-unos" id="editVreme" />
+
+                <input type="text" name="tip"
+                       class="polje-unos"
+                       placeholder="Tip pregleda"
+                       id="editTip" />
+
+                <input type="text" name="napomena"
+                       class="polje-unos"
+                       placeholder="Napomena"
+                       id="editNapomena" />
+
+                <button class="dugme dugme-izmeni">
+                    Sačuvaj izmene
+                </button>
+            }
+
+        </div>
+
+    </div>
+
+    <div class="desno-panel">
+
+        <div class="print-naslov">Pregledi lekara</div>
+
+        @foreach (var p in Model)
+        {
+            <div class="kartica">
+
+                <div class="zaglavlje-kartice">
+                    👤 <b>@p.Pacijent</b>
+                </div>
+
+                <div class="telo-kartice">
+                    <div>📅 @p.Datum.ToString("yyyy-MM-dd")</div>
+                    <div>⏰ @p.Vreme.ToString(@"hh\:mm")</div>
+                    <div>💉 @p.Usluga</div>
+                    <div>📌 @p.Tip</div>
+                    <div>📝 @p.Napomena</div>
+                </div>
+
+                <div class="akcije-kartice">
+
+                    <a href="@Url.Action("Obrisi", "Lekar", new { id = p.ID })"
+                       class="dugme-obrisi">
+                        Obriši
+                    </a>
+
+                    <button class="dugme-izmeni"
+                            onclick="popuniFormu(
+                                '@p.ID',
+                                '@p.Datum.ToString("yyyy-MM-dd")',
+                                '@p.Vreme.ToString(@"hh\:mm")',
+                                '@p.Tip',
+                                '@p.Napomena'
+                            )">
+                        Izmeni
+                    </button>
+
+                    <a href="@Url.Action("Stampaj", "Lekar", new { id = p.ID })"
+                       class="dugme dugme-print">
+                        Štampaj dokument
+                    </a>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<script>
+    function popuniFormu(id, datum, vreme, tip, napomena) {
+
+        document.getElementById("editID").value = id;
+        document.getElementById("editDatum").value = datum;
+        document.getElementById("editVreme").value = vreme;
+        document.getElementById("editTip").value = tip;
+        document.getElementById("editNapomena").value = napomena;
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+</script>

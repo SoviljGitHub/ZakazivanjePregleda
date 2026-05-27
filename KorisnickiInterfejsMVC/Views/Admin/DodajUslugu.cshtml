@@ -1,0 +1,71 @@
+﻿@model List<KorisnickiInterfejsMVC.Models.UslugaVM>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="lekar-okvir">
+
+    <div class="lekar-forma">
+
+        <div class="naslov-hero">Dodavanje usluge</div>
+
+        @using (Html.BeginForm("DodajUslugu", "Admin", FormMethod.Post))
+        {
+            @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+            @Html.TextBox("Naziv", null, new { @class = "polje-unos", placeholder = "Naziv usluge" })
+            @Html.ValidationMessage("Naziv", "", new { @class = "text-danger" })
+
+            @Html.TextBox("Trajanje", null, new { @class = "polje-unos", placeholder = "Trajanje (min)", type = "number" })
+            @Html.ValidationMessage("Trajanje", "", new { @class = "text-danger" })
+
+            @Html.TextBox("Cena", null, new { @class = "polje-unos", placeholder = "Cena", type = "number", step = "0.01" })
+            @Html.ValidationMessage("Cena", "", new { @class = "text-danger" })
+
+            <button type="submit" class="dugme-pacijent">
+                Dodaj uslugu
+            </button>
+        }
+
+        @if (TempData["Poruka"] != null)
+        {
+            <div class="poruka-uspeh">
+                @TempData["Poruka"]
+            </div>
+        }
+
+    </div>
+
+    <div class="lekar-tabela">
+
+        <table class="medicinska-tabela">
+
+            <tr>
+                <th>Naziv</th>
+                <th>Trajanje (min)</th>
+                <th>Cena</th>
+                <th>Akcije</th>
+            </tr>
+
+            @foreach (var u in Model)
+            {
+                <tr>
+                    <td>@u.Naziv</td>
+                    <td>@u.Trajanje</td>
+                    <td>@u.Cena</td>
+
+                    <td>
+                        <a href="@Url.Action("ObrisiUslugu", "Admin", new { id = u.ID })"
+                           class="dugme-obrisi">
+                            Obriši
+                        </a>
+                    </td>
+                </tr>
+            }
+
+        </table>
+
+    </div>
+
+</div>

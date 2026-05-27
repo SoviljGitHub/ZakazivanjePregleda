@@ -1,0 +1,67 @@
+﻿@model List<KorisnickiInterfejsMVC.Models.LekarVM>
+
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div class="lekar-okvir">
+
+    <div class="lekar-forma">
+
+        <div class="naslov-hero">Dodavanje lekara</div>
+
+        @using (Html.BeginForm("DodajLekara", "Admin", FormMethod.Post))
+        {
+            <input name="Ime" class="polje-unos" placeholder="Ime" />
+            <input name="Prezime" class="polje-unos" placeholder="Prezime" />
+            <input name="Specijalizacija" class="polje-unos" placeholder="Specijalizacija" />
+            <input name="BrojLicence" class="polje-unos" placeholder="Broj licence" />
+
+            <button type="submit" class="dugme-pacijent">
+                Dodaj lekara
+            </button>
+        }
+
+        @if (TempData["Poruka"] != null)
+        {
+            <div class="poruka-uspeh">
+                @TempData["Poruka"]
+            </div>
+        }
+
+    </div>
+
+    <div class="lekar-tabela">
+
+        <table class="medicinska-tabela">
+
+            <tr>
+                <th>Ime</th>
+                <th>Prezime</th>
+                <th>Specijalizacija</th>
+                <th>Licenca</th>
+                <th>Akcije</th>
+            </tr>
+
+            @foreach (var l in Model)
+            {
+                <tr>
+                    <td>@l.Ime</td>
+                    <td>@l.Prezime</td>
+                    <td>@l.Specijalizacija</td>
+                    <td>@l.BrojLicence</td>
+
+                    <td>
+                        <a href="@Url.Action("ObrisiLekara", "Admin", new { id = l.ID })"
+                           class="dugme-obrisi">
+                            Obriši
+                        </a>
+                    </td>
+                </tr>
+            }
+
+        </table>
+
+    </div>
+
+</div>

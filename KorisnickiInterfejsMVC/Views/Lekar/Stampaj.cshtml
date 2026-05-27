@@ -1,0 +1,90 @@
+﻿@model StampajPregledVM
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8" />
+    <title>Štampa pregleda</title>
+    <link href="~/CSS/stil.css" rel="stylesheet" />
+</head>
+
+<body class="print-telo" onload="window.print()">
+
+    <div class="print-kontejner">
+
+        <div class="print-zaglavlje">
+            <div class="print-logo">
+                <img src="~/Slike/logo.png" />
+            </div>
+
+            <div class="print-info">
+                AMBULANTA "MEDIC PLUS"<br />
+                Adresa: Zdravstvena 12, Zrenjanin<br />
+                Tel: 023/123-456 | Email: medicplus@gmail.com
+            </div>
+        </div>
+
+        <h1 class="print-naslov">
+            ZAHTEV ZA ZAKAZIVANJE PREGLEDA
+        </h1>
+
+        <div class="print-sekcija">
+            <h3>1. Osnovni podaci o pregledu</h3>
+
+            <table class="print-tabela">
+                <tr><td>ID pregleda</td><td>@Model.Pregled.ID</td></tr>
+                <tr><td>Pacijent</td><td>@Model.Pacijent</td></tr>
+                <tr><td>Datum pregleda</td><td>@Model.Pregled.DatumPregleda.ToString("yyyy-MM-dd")</td></tr>
+                <tr><td>Vreme pregleda</td><td>@Model.Pregled.VremePregleda</td></tr>
+                <tr><td>Izabrani lekar</td><td>@Model.Lekar</td></tr>
+                <tr><td>Tip pregleda</td><td>@Model.Pregled.TipPregleda</td></tr>
+            </table>
+        </div>
+
+        <div class="print-sekcija">
+            <h3>2. Lista usluga</h3>
+
+            <table class="print-tabela">
+                <tr>
+                    <th>Naziv usluge</th>
+                    <th>Trajanje</th>
+                    <th>Cena</th>
+                </tr>
+
+                @foreach (var u in Model.Usluge)
+                {
+                    <tr>
+                        <td>@u.Naziv</td>
+                        <td>@u.Trajanje</td>
+                        <td>@u.Cena</td>
+                    </tr>
+                }
+            </table>
+        </div>
+
+        <div class="print-sekcija">
+            <h3>3. Napomena</h3>
+            <div class="print-linije">
+                @Model.Pregled.Napomena
+            </div>
+        </div>
+
+        <div class="print-sekcija">
+            <h3>4. Potpis</h3>
+
+            <table class="print-tabela">
+                <tr>
+                    <td>Pacijent:</td>
+                    <td>Lekar:</td>
+                </tr>
+            </table>
+        </div>
+
+    </div>
+
+</body>
+</html>
